@@ -7,7 +7,7 @@ import { modalities } from "@/data/modalities";
 export const metadata: Metadata = {
   title: "Therapeutic Modalities",
   description:
-    "We integrate IFS, EMDR, Ego State Therapy, AEDP, Sensorimotor Psychotherapy, and yoga and mindfulness to provide comprehensive trauma treatment.",
+    "We integrate IFS, EMDR, Ego State Therapy, AEDP, Sensorimotor Psychotherapy, Deep Brain Reorienting (DBR), and yoga and mindfulness to provide comprehensive trauma treatment.",
 };
 
 export default function ModalitiesPage() {

@@ -34,8 +34,8 @@ export default function FeesAndPhotosPage() {
           <div className="space-y-4">
             <p className="text-body leading-relaxed">
               Our counseling services are self-pay or out-of-network. We do not
-              participate with insurance companies. As licensed social workers
-              (LCSW/LMSW) and residents in counseling, sessions may qualify for insurance reimbursement. As an
+              participate with insurance companies. As licensed clinical social workers
+              (LCSW) and residents in counseling, sessions may qualify for insurance reimbursement. As an
               out-of-network provider, full payment is made to Path to Peace
               Psychotherapy at the time of service. A monthly statement (superbill)
               will be provided should you wish to submit for reimbursement.
@@ -57,10 +57,10 @@ export default function FeesAndPhotosPage() {
               Rates
             </h2>
             <p className="text-body leading-relaxed">
-              $185-190 per 55 minute session. Fee varies by therapist.
+              $185-200 per 55 minute session. Fee varies by therapist.
             </p>
             <p className="text-body leading-relaxed mt-4">
-              $225-230 for 60 minute initial intake session.
+              $225-240 for 60 minute initial intake session. Fee varies by therapist.
             </p>
             <p className="text-body leading-relaxed mt-4">
               <span className="font-semibold text-ink">Payment:</span> Cash, debit

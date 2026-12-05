@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/modalities/ego-state-therapy",
     "/modalities/aedp",
     "/modalities/sensorimotor-psychotherapy",
+    "/modalities/deep-brain-reorienting",
     "/modalities/yoga-and-meditation",
     "/fees-and-photos",
     "/faqs",

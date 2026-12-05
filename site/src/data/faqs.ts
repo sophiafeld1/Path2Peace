@@ -27,7 +27,7 @@ export const faqs: FAQ[] = [
   {
     question: "What are your fees?",
     answer:
-      "55-minute session fees range from $175\u2013190 for both in-person at our office in Reston and telehealth. Group therapy costs vary.",
+      "55-minute session fees range from $185\u2013200, and the 60-minute initial intake session from $225\u2013240, for both in-person at our office in Reston and telehealth. Group therapy costs vary.",
   },
   {
     question: "How do I schedule an appointment?",

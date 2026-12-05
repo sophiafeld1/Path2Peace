@@ -17,7 +17,7 @@ export const NAV_LINKS = [
     href: "/therapists",
     children: [
       { label: "Robin Feldman, LCSW", href: "/therapists/robin-feldman" },
-      { label: "Robert Alexander, LMSW", href: "/therapists/robert-alexander" },
+      { label: "Robert Alexander, LCSW", href: "/therapists/robert-alexander" },
       { label: "Anita Madhava, MA", href: "/therapists/anita-madhava" },
     ],
   },
@@ -30,6 +30,7 @@ export const NAV_LINKS = [
       { label: "Ego State Therapy", href: "/modalities/ego-state-therapy" },
       { label: "AEDP", href: "/modalities/aedp" },
       { label: "Sensorimotor Psychotherapy", href: "/modalities/sensorimotor-psychotherapy" },
+      { label: "Deep Brain Reorienting (DBR)", href: "/modalities/deep-brain-reorienting" },
       { label: "Yoga and Meditation", href: "/modalities/yoga-and-meditation" },
     ],
   },
