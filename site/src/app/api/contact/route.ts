@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     const { ServerClient } = await import("postmark");
     const client = new ServerClient(token);
 
-    await client.sendEmail({
+    const sent = await client.sendEmail({
       From: from,
       To: to,
       ReplyTo: email,
@@ -58,7 +58,18 @@ export async function POST(request: Request) {
       ].join("\n"),
     });
 
-    return NextResponse.json({ success: true });
+    // `accepted` means Postmark accepted the message for delivery (ErrorCode 0).
+    // The browser counts an inquiry for analytics only when it is true. Any future
+    // spam/honeypot path that answers bots with a fake success must leave it out.
+    if (sent.ErrorCode !== 0) {
+      console.error("Postmark did not accept the message:", sent.ErrorCode);
+      return NextResponse.json(
+        { error: "Failed to send message. Please call 703-340-6920." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ success: true, accepted: true });
   } catch (error) {
     console.error("Contact form error:", error);
     return NextResponse.json(

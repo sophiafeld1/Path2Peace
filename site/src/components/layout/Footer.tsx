@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BUSINESS } from "@/lib/constants";
+import { PrivacyChoicesLink } from "@/components/analytics/Analytics";
 
 export default function Footer() {
   return (
@@ -18,6 +19,7 @@ export default function Footer() {
           <Link href="/our-approach" className="text-ivory/80 hover:text-white transition-colors">Our Approach</Link>
           <Link href="/therapists" className="text-ivory/80 hover:text-white transition-colors">Meet Our Therapists</Link>
           <Link href="/fees-and-photos" className="text-ivory/80 hover:text-white transition-colors">Fees &amp; Photos</Link>
+          <PrivacyChoicesLink className="text-ivory/80 hover:text-white transition-colors" />
         </div>
 
         {/* Contact info */}

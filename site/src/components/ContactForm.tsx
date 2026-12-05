@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Button from "./ui/Button";
+import { onInquiryAccepted } from "@/lib/inquiryEvents";
 
 interface FormData {
   name: string;
@@ -19,6 +20,7 @@ export default function ContactForm() {
   });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const leadCounted = useRef(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -33,6 +35,10 @@ export default function ContactForm() {
       });
       const data = await res.json();
       if (res.ok) {
+        if (data?.accepted === true && !leadCounted.current) {
+          leadCounted.current = true;
+          onInquiryAccepted("contact");
+        }
         setStatus("success");
         setFormData({ name: "", email: "", phone: "", message: "" });
       } else {
