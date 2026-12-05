@@ -2,21 +2,37 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NAV_LINKS } from "@/lib/constants";
 import { isActivePath } from "@/lib/isActivePath";
 
 export default function MobileNav() {
-  const [open, setOpen] = useState(false);
-  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  // The menu remembers which page it was opened on, so it closes by itself
+  // whenever the visitor lands on another page (e.g. via an in-page button).
   const pathname = usePathname();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn !== null && openOn === pathname;
+  const setOpen = (value: boolean) => setOpenOn(value ? pathname : null);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+
+  // Escape closes the menu.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenOn(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <div className="lg:hidden">
       <button
         onClick={() => setOpen(!open)}
         className="p-2 text-ink"
-        aria-label="Toggle navigation"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
       >
         {open ? (
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -30,7 +46,10 @@ export default function MobileNav() {
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-full bg-banner-bg shadow-lg border-t border-ink/10 z-50">
+        <div
+          id="mobile-menu"
+          className="absolute left-0 right-0 top-full bg-banner-bg shadow-lg border-t border-ink/10 z-50"
+        >
           <div className="px-4 py-4 space-y-1">
             {NAV_LINKS.map((link) => {
               const hasChildren = "children" in link && link.children;

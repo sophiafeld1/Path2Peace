@@ -84,7 +84,7 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-banner-bg font-banner shadow-sm z-50 pt-px">
+    <header className="relative bg-banner-bg font-banner shadow-sm z-50 pt-px">
       <div className="border-y-2 border-banner-line">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-auto items-center justify-between gap-4 py-3">
@@ -94,7 +94,7 @@ export default function Header() {
               alt="Path to Peace Psychotherapy LLC"
               width={979}
               height={979}
-              className="h-64 w-auto"
+              className="h-28 w-auto sm:h-36 lg:h-52 lg:[@media(min-height:900px)]:h-64 lg:[@media(max-height:720px)]:h-36"
               priority
             />
           </Link>
@@ -123,7 +123,19 @@ export default function Header() {
             Contact Us
           </Link>
 
-          <MobileNav />
+          {/* Phones: Contact Us button beside the menu icon. */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              href="/contact"
+              aria-current={onContactPage ? "page" : undefined}
+              className={`shrink-0 rounded-lg border-2 border-banner-line px-3 py-1.5 text-lg font-bold tracking-wide ${
+                onContactPage ? "bg-transparent text-ink" : "bg-banner-line text-ivory shadow-sm"
+              }`}
+            >
+              Contact Us
+            </Link>
+            <MobileNav />
+          </div>
         </div>
       </nav>
       </div>
