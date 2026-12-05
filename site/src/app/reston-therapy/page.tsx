@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSection from "@/components/ui/HeroSection";
 import ContactForm from "@/components/ContactForm";
+import Button from "@/components/ui/Button";
 import { HERO_MOUNTAIN_IMAGE } from "@/lib/constants";
 
 // Paid-search landing page (plans/2026-12-05-ad-landing-page.md, Phase 1).
@@ -54,10 +55,16 @@ export default function RestonTherapyPage() {
       {/* What we help with. The intro sits here, not on the photo, so it stays readable. */}
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="max-w-3xl text-lg leading-relaxed text-body mb-10">
+          <p className="max-w-3xl text-lg leading-relaxed text-body">
             In-person individual therapy for anxiety, stress and trauma with experienced,
             relationship-focused therapists. Self-pay / out-of-network.
           </p>
+          {/* Jumps to the fees, which sit directly above the form. */}
+          <div className="mt-6 mb-10">
+            <Button href="#fees" variant="primary">
+              View fees &amp; send an inquiry
+            </Button>
+          </div>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink mb-6">
             How we can help
           </h2>
@@ -82,7 +89,7 @@ export default function RestonTherapyPage() {
       </section>
 
       {/* Fees before the form */}
-      <section className="pb-10 sm:pb-14">
+      <section id="fees" className="scroll-mt-6 pb-10 sm:pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-xl border border-teal-200 bg-teal-50 p-6 sm:p-8">
             <h2 className="font-heading text-2xl font-bold text-ink mb-4">Fees &amp; payment</h2>
