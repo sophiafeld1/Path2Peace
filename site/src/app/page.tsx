@@ -125,8 +125,8 @@ export default function HomePage() {
             <div className="lg:col-span-2 space-y-4">
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-sm">
                 <Image
-                  src="/images/office/office-chairs.jpeg"
-                  alt="Comfortable seating in our Reston office, ready for a conversation"
+                  src="/images/office/new-office-04.jpg"
+                  alt="Seating area in our Reston office, with a sofa, plants, and artwork"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 420px"
@@ -134,8 +134,8 @@ export default function HomePage() {
               </div>
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-sm">
                 <Image
-                  src="/images/office/office-kids.jpeg"
-                  alt="Play and sand-tray area for children and teens in our office"
+                  src="/images/office/new-office-02.jpg"
+                  alt="Therapy room with a sofa, armchair, and soft lighting"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 420px"
