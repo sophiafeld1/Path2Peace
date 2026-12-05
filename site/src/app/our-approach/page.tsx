@@ -8,7 +8,7 @@ import { modalities } from "@/data/modalities";
 export const metadata: Metadata = {
   title: "Our Approach",
   description:
-    "Integrative psychotherapy combining IFS, EMDR, Ego-state Therapy, somatic therapy and mindfulness to address trauma through multiple perspectives.",
+    "Integrative psychotherapy combining IFS, Deep Brain Reorienting (DBR), EMDR, Ego-state Therapy, somatic therapy and mindfulness to address trauma through multiple perspectives.",
 };
 
 export default function OurApproachPage() {
@@ -27,6 +27,7 @@ export default function OurApproachPage() {
             Virginia, lies a profound commitment to healing trauma through a
             harmonious blend of{" "}
             <em className="text-ink">Internal Family Systems</em> (IFS),{" "}
+            <em className="text-ink">Deep Brain Reorienting</em> (DBR),{" "}
             <em className="text-ink">
               Eye Movement Desensitization and Reprocessing
             </em>{" "}
@@ -86,8 +87,9 @@ export default function OurApproachPage() {
             Together, these modalities create a comprehensive framework for
             healing trauma. Clients leave our practice not only with a deeper
             understanding of their inner selves but also with practical tools to
-            navigate life&apos;s challenges. By integrating IFS, Ego-state Therapy,
-            EMDR, and mindfulness, we cultivate a therapeutic environment that
+            navigate life&apos;s challenges. By integrating IFS, Deep Brain
+            Reorienting (DBR), Ego-state Therapy, EMDR, and mindfulness, we
+            cultivate a therapeutic environment that
             honors each person&apos;s unique story, fostering resilience and
             facilitating profound healing.
           </p>
@@ -127,7 +129,7 @@ export default function OurApproachPage() {
             </p>
           </div>
 
-          <div className="flex gap-6 overflow-x-auto pb-2 snap-x snap-mandatory lg:grid lg:grid-cols-5 lg:overflow-visible lg:snap-none">
+          <div className="flex gap-6 overflow-x-auto pb-2 snap-x snap-mandatory lg:grid lg:grid-cols-3 xl:grid-cols-4 lg:overflow-visible lg:snap-none">
             {modalities.map((modality) => (
               <div
                 key={modality.slug}

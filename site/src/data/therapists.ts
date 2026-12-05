@@ -41,7 +41,7 @@ export const therapists: Therapist[] = [
         paragraphs: [
           "I understand the importance of attunement, encouragement, and support throughout the healing process. I balance the seriousness of your pain with compassion and, when appropriate, a touch of humor.",
           "I bring extensive training and almost three decades of clinical experience, combined with genuine care, to help you release patterns and habits that no longer serve you. Together, we will work at a pace that feels safe and manageable, using a variety of therapeutic approaches to transform pain into growth, resilience, and greater self-understanding.",
-          "I utilize somatic modalities, including EMDR Therapy, Ego State Therapy, Internal Family Systems (IFS), and Accelerated Experiential Dynamic Psychotherapy (AEDP). Using an integrative approach, we work collaboratively to help you process and integrate difficult experiences so that previously triggering situations no longer carry the same emotional intensity.",
+          "I utilize somatic modalities, including EMDR Therapy, Ego State Therapy, Internal Family Systems (IFS), Deep Brain Reorienting (DBR), and Accelerated Experiential Dynamic Psychotherapy (AEDP). Using an integrative approach, we work collaboratively to help you process and integrate difficult experiences so that previously triggering situations no longer carry the same emotional intensity.",
           "I also incorporate sand tray therapy and mindfulness practices into my work. My relational approach is central to helping clients feel safe, empowered, and hopeful about their future.",
         ],
       },
@@ -49,7 +49,7 @@ export const therapists: Therapist[] = [
     credentialsSection: {
       title: "Certification/Education/Licenses",
       paragraphs: [
-        "I completed my EMDR training over 25 years ago and hold a certification in EMDR Therapy. I also have extensive training and practice in Ego State Therapy, which focuses on healing young wounded emotional parts.",
+        "I completed my EMDR training over 25 years ago and hold a certification in EMDR Therapy. I also have extensive training and practice in Ego State Therapy, which focuses on healing young wounded emotional parts. I am receiving training in Deep Brain Reorienting (DBR).",
         "I earned a Masters degree in Clinical Social Work from Simmons College School of Social Work (now Simmons University).",
         "I am licensed to practice in Virginia, Maryland, and West Virginia (telehealth only). My professional affiliations are with National Association of Social Workers (NASW), EMDRIA (EMDR International Association), and Therapy First.",
       ],
@@ -58,6 +58,7 @@ export const therapists: Therapist[] = [
       "EMDR Therapy",
       "Ego State Therapy",
       "Internal Family Systems (IFS)",
+      "Deep Brain Reorienting (DBR)",
       "AEDP",
       "Sand-tray play",
       "Mindfulness techniques",
@@ -81,13 +82,14 @@ export const therapists: Therapist[] = [
     fullBio: [
       "Robert (Bobby) Alexander is a Licensed Social Worker based in Reston, Virginia, serving clients in-person and via telehealth in Maryland, DC, and Virginia.",
       "He serves adults 18+ and addresses anxiety, depression, trauma, substance use, relationship concerns, self-esteem, and career or life transitions. His practice includes supporting adults from a wide range of backgrounds, including gay, lesbian, bisexual and questioning. His prior work in digital advertising, marketing, and entrepreneurship informs his understanding of career pressures and life transitions.",
-      "His therapeutic approach is trauma-informed and supportive, integrating Internal Family Systems, EMDR, and somatic work. He incorporates breathing exercises to develop self-regulation skills and body awareness.",
+      "His therapeutic approach is trauma-informed and supportive, integrating IFS, EMDR, somatic work, and Deep Brain Reorienting (DBR). He incorporates breathing exercises to develop self-regulation skills and body awareness.",
     ],
     credentials: [
       "MSW from Silberman School of Social Work, Hunter College, NYC",
       "Internal Family Systems (IFS) training from IFS Institute",
       "EMDR Therapy & Parts Work for Complex Trauma certification",
       "Integrative Somatic Parts Work (Levels 1 & 2)",
+      "Receiving training in Deep Brain Reorienting (DBR)",
       "EMDR Basic Training",
       "Licensed in Virginia, Maryland, and DC",
     ],
@@ -95,6 +97,7 @@ export const therapists: Therapist[] = [
       "Internal Family Systems (IFS)",
       "EMDR Therapy",
       "Somatic work",
+      "Deep Brain Reorienting (DBR)",
       "Career & life transitions",
       "Substance use recovery",
     ],

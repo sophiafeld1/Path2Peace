@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/therapists/anita-madhava",
     "/modalities",
     "/modalities/internal-family-systems",
+    "/modalities/deep-brain-reorienting",
     "/modalities/emdr",
     "/modalities/ego-state-therapy",
     "/modalities/aedp",
