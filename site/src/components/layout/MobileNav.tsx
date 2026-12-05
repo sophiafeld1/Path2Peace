@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV_LINKS } from "@/lib/constants";
+import { isActivePath } from "@/lib/isActivePath";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const pathname = usePathname();
 
   return (
     <div className="lg:hidden">
@@ -37,7 +40,12 @@ export default function MobileNav() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="block py-2 text-[22px] font-semibold text-black hover:text-teal-700"
+                      aria-current={pathname === link.href ? "page" : undefined}
+                      className={`block py-2 text-[22px] font-semibold hover:text-teal-700 ${
+                        isActivePath(pathname, link.href)
+                          ? "text-teal-700 underline decoration-banner-line decoration-2 underline-offset-[6px]"
+                          : "text-black"
+                      }`}
                     >
                       {link.label}
                     </Link>
@@ -70,7 +78,10 @@ export default function MobileNav() {
                           key={child.href}
                           href={child.href}
                           onClick={() => setOpen(false)}
-                          className="block py-2 text-[22px] font-semibold text-black hover:text-teal-700"
+                          aria-current={pathname === child.href ? "page" : undefined}
+                          className={`block py-2 text-[22px] font-semibold hover:text-teal-700 ${
+                            pathname === child.href ? "text-teal-700" : "text-black"
+                          }`}
                         >
                           {child.label}
                         </Link>

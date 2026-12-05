@@ -2,14 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BANNER_NAV_ROW_1, BANNER_NAV_ROW_2, NAV_LINKS } from "@/lib/constants";
+import { isActivePath } from "@/lib/isActivePath";
 import MobileNav from "./MobileNav";
 
 type NavItem = Exclude<(typeof NAV_LINKS)[number], { label: "Contact Us" }>;
 
 export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const pathname = usePathname();
+  const onContactPage = isActivePath(pathname, "/contact");
 
   const navItems = NAV_LINKS.filter(
     (l): l is NavItem => l.label !== "Contact Us"
@@ -25,6 +29,7 @@ export default function Header() {
 
   const renderNavLink = (link: NavItem) => {
     const hasChildren = "children" in link && link.children;
+    const active = isActivePath(pathname, link.href);
     return (
       <div
         key={link.href}
@@ -34,7 +39,12 @@ export default function Header() {
       >
         <Link
           href={link.href}
-          className="px-1.5 py-1 text-[21px] font-bold text-black hover:text-teal-700 transition-colors whitespace-nowrap"
+          aria-current={pathname === link.href ? "page" : undefined}
+          className={`px-1.5 py-1 text-[21px] font-bold hover:text-teal-700 transition-colors whitespace-nowrap ${
+            active
+              ? "text-teal-700 underline decoration-banner-line decoration-2 underline-offset-[6px]"
+              : "text-black"
+          }`}
         >
           {link.label}
           {hasChildren && (
@@ -59,7 +69,10 @@ export default function Header() {
               <Link
                 key={child.href}
                 href={child.href}
-                className="block px-4 py-2 text-[21px] font-bold text-black hover:bg-teal-50 hover:text-teal-700"
+                aria-current={pathname === child.href ? "page" : undefined}
+                className={`block px-4 py-2 text-[21px] font-bold hover:bg-teal-50 hover:text-teal-700 ${
+                  pathname === child.href ? "text-teal-700" : "text-black"
+                }`}
               >
                 {child.label}
               </Link>
@@ -96,9 +109,16 @@ export default function Header() {
             </div>
           </div>
 
+          {/* On /contact the button switches to an outlined "you are here"
+              style so it's clear the visitor has already arrived. */}
           <Link
             href="/contact"
-            className="hidden shrink-0 bg-banner-line px-4 py-2 text-[21px] font-bold tracking-wide text-ivory rounded-lg shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-md hover:brightness-90 active:translate-y-0 active:shadow-sm lg:inline-flex"
+            aria-current={onContactPage ? "page" : undefined}
+            className={`hidden shrink-0 px-4 py-2 text-[21px] font-bold tracking-wide rounded-lg border-2 border-banner-line lg:inline-flex ${
+              onContactPage
+                ? "bg-transparent text-ink cursor-default"
+                : "bg-banner-line text-ivory shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-md hover:brightness-90 active:translate-y-0 active:shadow-sm"
+            }`}
           >
             Contact Us
           </Link>

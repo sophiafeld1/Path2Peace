@@ -10,6 +10,8 @@ interface HeroSectionProps {
   secondaryCtaHref?: string;
   backgroundImage?: string;
   centered?: boolean;
+  /** Short strip with little padding, for pages whose content should sit high (e.g. the contact form). */
+  compact?: boolean;
 }
 
 export default function HeroSection({
@@ -21,6 +23,7 @@ export default function HeroSection({
   secondaryCtaHref,
   backgroundImage,
   centered = false,
+  compact = false,
 }: HeroSectionProps) {
   const hasImage = !!backgroundImage;
   // Dark text on light mountain images; white text on solid dark bg
@@ -41,16 +44,16 @@ export default function HeroSection({
     >
       {!hasImage && <div className="absolute inset-0 bg-ink" />}
       <div
-        className={`relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 ${
-          centered ? "text-center" : ""
-        }`}
+        className={`relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
+          compact ? "py-6 sm:py-8" : "py-20 sm:py-28"
+        } ${centered ? "text-center" : ""}`}
       >
         <div className={centered ? "max-w-3xl mx-auto" : "max-w-3xl"}>
           <h1 className={`font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight ${titleColor}`}>
             {title}
           </h1>
           {subtitle && (
-            <p className={`mt-5 text-base sm:text-lg leading-relaxed ${subtitleColor}`}>
+            <p className={`${compact ? "mt-2" : "mt-5"} text-base sm:text-lg leading-relaxed ${subtitleColor}`}>
               {subtitle}
             </p>
           )}

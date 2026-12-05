@@ -12,18 +12,34 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      {/* Compact heading so the form sits near the top of the screen. */}
       <HeroSection
+        compact
         title="Contact Us"
-        subtitle="Thank you for reaching out to us and taking the next step on your Path to Peace. We offer a free 15-minute phone consultation."
+        subtitle="Free 15-minute phone consultation · We reply within one business day."
       />
 
-      <section className="py-20">
+      <section className="pt-8 pb-20 sm:pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="font-heading text-2xl font-bold text-ink mb-6">
+              <h2 className="font-heading text-2xl font-bold text-ink mb-2">
                 Send Us a Message
               </h2>
+              <p className="text-body mb-6">
+                Thank you for taking the next step on your Path to Peace.
+              </p>
+              {/* On phones the contact details column sits below the form,
+                  so offer tap-to-call up front. */}
+              <p className="lg:hidden mb-6 text-body">
+                Prefer to talk?{" "}
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="font-semibold text-teal-600 hover:text-teal-700 transition-colors"
+                >
+                  Call {BUSINESS.phone}
+                </a>
+              </p>
               <ContactForm />
             </div>
 
