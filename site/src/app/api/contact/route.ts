@@ -1,32 +1,33 @@
 import { NextResponse } from "next/server";
+import { buildEmail, newInquiryRef, validateInquiry, type InquiryInput } from "@/lib/inquiry";
 
-interface ContactBody {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+// Reply contract (both forms):
+//   200 { success: true, accepted: true }       Postmark accepted the message (ErrorCode 0).
+//                                               The only reply that counts as an inquiry.
+//   200 { success: true }                       Honeypot filled: looks normal to a bot; no email.
+//   400 { error, field? }                       Validation failed; field names the input.
+//   500 { error }                               Not configured, or the send failed.
 
 export async function POST(request: Request) {
   try {
-    const body: ContactBody = await request.json();
+    let body: InquiryInput;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
 
-    // Validate required fields
-    const { name, email, phone, message } = body;
-    if (!name || !email || !phone || !message) {
+    const result = validateInquiry(body ?? {});
+    if (result.kind === "spam") {
+      return NextResponse.json({ success: true });
+    }
+    if (result.kind === "invalid") {
       return NextResponse.json(
-        { error: "All fields are required." },
+        { error: result.error, ...(result.field ? { field: result.field } : {}) },
         { status: 400 }
       );
     }
-
-    // Basic email validation
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Please provide a valid email address." },
-        { status: 400 }
-      );
-    }
+    const inquiry = result.inquiry;
 
     const token = process.env.POSTMARK_SERVER_TOKEN;
     const from = process.env.POSTMARK_FROM_EMAIL;
@@ -40,27 +41,22 @@ export async function POST(request: Request) {
       );
     }
 
+    const ref = newInquiryRef();
+    const { subject, text } = buildEmail(inquiry, ref);
+
     const { ServerClient } = await import("postmark");
     const client = new ServerClient(token);
 
     const sent = await client.sendEmail({
       From: from,
       To: to,
-      ReplyTo: email,
-      Subject: `New Contact Form Submission from ${name}`,
-      TextBody: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone}`,
-        ``,
-        `Message:`,
-        message,
-      ].join("\n"),
+      ReplyTo: inquiry.email,
+      Subject: subject,
+      TextBody: text,
     });
 
-    // `accepted` means Postmark accepted the message for delivery (ErrorCode 0).
-    // The browser counts an inquiry for analytics only when it is true. Any future
-    // spam/honeypot path that answers bots with a fake success must leave it out.
+    // `accepted` means Postmark accepted the message for delivery (ErrorCode 0). It is not
+    // proof the email reached the inbox. The browser counts an inquiry only when it is true.
     if (sent.ErrorCode !== 0) {
       console.error("Postmark did not accept the message:", sent.ErrorCode);
       return NextResponse.json(

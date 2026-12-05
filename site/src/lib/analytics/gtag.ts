@@ -6,9 +6,10 @@
 // Phase 2) should add its own `gtag('config', 'AW-…')` here rather than loading
 // gtag.js a second time.
 
-import { GA_MEASUREMENT_ID } from "./config";
+import { GA_DEBUG, GA_MEASUREMENT_ID } from "./config";
 import { analyticsGranted } from "./consent";
-import { cleanPageLocation, cleanReferrer } from "./url";
+import { cleanPageLocation, cleanReferrer, tidyAddressBar } from "./url";
+import { captureAdSource } from "../adSource";
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -19,6 +20,8 @@ declare global {
     [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
+
+const DEBUG = GA_DEBUG ? { debug_mode: true } : {};
 
 let loaded = false;
 let lastPath: string | null = null;
@@ -31,6 +34,10 @@ export function isGoogleTagLoaded(): boolean {
 export function loadGoogleTag(): void {
   if (loaded || !GA_MEASUREMENT_ID || !analyticsGranted()) return;
   loaded = true;
+
+  captureAdSource(); // save the inquiry source ids before they leave the address bar
+  const tidy = tidyAddressBar(window.location.href);
+  if (tidy) window.history.replaceState(window.history.state, "", tidy);
 
   window.dataLayer = window.dataLayer || [];
   // gtag.js expects the `arguments` object, not an array.
@@ -56,6 +63,7 @@ export function loadGoogleTag(): void {
     allow_ad_personalization_signals: false,
     page_location: cleanPageLocation(window.location.href),
     page_referrer: cleanReferrer(document.referrer, window.location.origin),
+    ...(GA_DEBUG ? { debug_mode: true } : {}),
   });
 
   const script = document.createElement("script");
@@ -85,6 +93,7 @@ export function trackPageView(pathname: string): void {
     page_location: location,
     page_referrer: referrer,
     page_title: document.title,
+    ...DEBUG,
   });
 }
 
@@ -94,6 +103,7 @@ export function trackLead(formVariant: "contact" | "ad"): void {
   if (!loaded || !window.gtag || !analyticsGranted()) return;
   window.gtag("event", "generate_lead", {
     form_variant: formVariant,
+    ...DEBUG,
     page_location: lastLocation || cleanPageLocation(window.location.href),
     page_title: document.title,
   });

@@ -46,3 +46,25 @@ export function cleanReferrer(referrer: string, siteOrigin: string): string {
     return "";
   }
 }
+
+// Parameters that may stay in the visitor's address bar once Analytics loads: the analytics
+// allowlist only. The landing page's campaignid/adgroupid are saved (lib/adSource.ts) before
+// this runs, then removed too, so they never reach Google.
+const ADDRESS_BAR_KEEP = new Set<string>(ALLOWED_QUERY_PARAMS);
+
+// Defense in depth: if the GA stream's own settings ever send an automatic page view (e.g.
+// enhanced measurement left on), it reads the raw address. Tidy it before gtag.js loads.
+// Returns the tidied path+query+hash, or null if nothing needs to change.
+export function tidyAddressBar(href: string): string | null {
+  const url = new URL(href);
+  let changed = false;
+  for (const key of [...url.searchParams.keys()]) {
+    if (!ADDRESS_BAR_KEEP.has(key)) {
+      url.searchParams.delete(key);
+      changed = true;
+    }
+  }
+  if (!changed) return null;
+  const query = url.searchParams.toString();
+  return `${url.pathname}${query ? `?${query}` : ""}${url.hash}`;
+}

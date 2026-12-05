@@ -32,8 +32,14 @@ function AnalyticsInner() {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Load the Google tag only once the visitor has opted in.
+  // If the choice is withdrawn in another tab while this tab has the tag loaded, stop it here
+  // too and reload so the script is gone.
   useEffect(() => {
     if (consent === "granted") loadGoogleTag();
+    else if (consent === "denied" && isGoogleTagLoaded()) {
+      stopAndClearGoogleAnalytics();
+      window.location.reload();
+    }
   }, [consent]);
 
   // One page_view per path, initial load and client-side navigation alike.
@@ -60,14 +66,12 @@ function AnalyticsInner() {
     setPanelOpen(false);
   }, []);
 
+  // Clears cookies now; if the tag was loaded, the consent effect above then reloads the
+  // page (in this tab and any other open tab), since a loaded script can't be unloaded.
   const decline = useCallback(() => {
-    const wasLoaded = isGoogleTagLoaded();
     stopAndClearGoogleAnalytics();
     writeConsent("denied");
     setPanelOpen(false);
-    // A loaded script can't be unloaded by client-side navigation; a full reload
-    // guarantees it is gone.
-    if (wasLoaded) window.location.reload();
   }, []);
 
   const asking = consent === "unset";

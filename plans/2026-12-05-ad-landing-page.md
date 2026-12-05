@@ -1,6 +1,6 @@
 # Ad landing page and inquiry form: implementation plan
 
-December 5, 2026. Status: **plan for review, nothing built.** Owner: website agent (Claude Code, this repo).
+December 5, 2026. Status: **Phase 1 built on branch `feature/reston-landing`, tested locally, not published.** GA4 built and shipped dark on `main`. Owner: website agent (Claude Code, this repo).
 Source of requirements: `/Users/damon/mops/path-to-peace-psychotherapy/plans/2026-12-05-website-form-handoff.md`
 (MOPS ads agent), plus `2026-12-05-search-launch.md` and `2026-12-05-search-ad-copy.md` in the same folder.
 
@@ -194,7 +194,8 @@ Findings and test evidence: `/Users/damon/mops/path-to-peace-psychotherapy/analy
 ## Decisions recorded (Damon, 2026-12-05)
 
 - URL `/reston-therapy`, noindex, not in nav or sitemap.
-- Fees: the Fees page is correct ($185–190 per 55-min session, $225–230 per 60-min intake). Fix the FAQ to $185–190.
+- ~~Fees: $185–190 / $225–230.~~ **Superseded:** use $185–200 per 55-minute session and $225–240 per
+  60-minute intake, varying by therapist (main `0b3d906`, live since 2026-12-05 18:03). The FAQ is fixed.
 - Phone optional on the ad form; `/contact` unchanged (phone required).
 - Phase 2: build now, switched off until privacy approval.
 - Still open: acknowledgment wording (4), live-test recipient and authorization (5), OK to send local
@@ -215,6 +216,23 @@ conversions only after Phase 2 is switched on and verified.
 
 ## Progress log
 
+- 2026-12-05 18:45: **Phase 1 built** on `feature/reston-landing` (from `main` 503cfa7).
+  - `/reston-therapy`: noindex, outside the nav and sitemap; fees box before the form; ad form variant
+    (optional phone, required payment acknowledgment, "Send inquiry"). No response-time promise, per
+    mops-execution's 18:09 note. No family/couples marketing. No call button in the page body.
+  - Both forms: honeypot (`website` field; the server replies `{success:true}` with no `accepted` and
+    no email), synchronous double-submit lock, a submission UUID per form instance, and `campaignid`
+    and `adgroupid` from `lib/adSource.ts` (sessionStorage, digits 1–20).
+  - Email: `Form`, `Source`, `Payment terms acknowledged` (ad form only), `Inquiry ref`
+    (server-generated) and `Submission id` lines. The `/contact` subject is unchanged.
+  - The server returns per-field errors, shown under the field with `aria-invalid`.
+  - GA: when the tag loads, the source ids are saved and then removed from the address bar, along
+    with anything else off the allowlist.
+  - Two-tab withdrawal fixed (mops-execution review).
+  - Tests: 24 unit tests and 28 browser checks plus the GA suite, all passing. Screenshots are in
+    `mops/.../analysis/website-evidence/reston-therapy-review/`.
+  - Not done: live delivery test to the real inbox (Damon coordinates); a Vercel preview, if the
+    push is allowed.
 - 2026-12-05: GA4 built on `feature/ga4-analytics` (uncommitted), off by default, tested locally
   with a placeholder ID and intercepted requests. See the GA4 section above.
 - 2026-12-05: plan written. Nothing built.
