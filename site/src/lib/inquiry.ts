@@ -13,7 +13,10 @@ export interface InquiryInput {
   phone?: unknown;
   message?: unknown;
   ack?: unknown;
-  website?: unknown; // honeypot: hidden from people, filled by bots
+  // Spam trap: hidden from people, filled by bots. `website` is the old field name, still
+  // read so a browser running an older copy of the page is handled the same way.
+  confirm_blank?: unknown;
+  website?: unknown;
   campaignid?: unknown;
   adgroupid?: unknown;
   submissionId?: unknown;
@@ -29,6 +32,9 @@ export interface CleanInquiry {
   campaignid: string; // "" when missing or invalid
   adgroupid: string;
   submissionId: string; // "" when missing or invalid
+  // The hidden spam-trap field was filled. The inquiry is still emailed, marked as possible
+  // spam, because browser autofill can fill the field for a real person. Never counted.
+  trapped: boolean;
 }
 
 export type ValidationResult =
@@ -45,9 +51,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 export function validateInquiry(body: InquiryInput): ValidationResult {
-  // Bots that fill the hidden field get a quiet, normal-looking reply and no email.
-  if (str(body.website) !== "") return { kind: "spam" };
+  // Hidden field filled: a bot, or a real person's autofill. A complete inquiry is still
+  // emailed (flagged); an incomplete one gets a quiet, normal-looking reply and no email.
+  const trapped = str(body.confirm_blank) !== "" || str(body.website) !== "";
+  const checked = check(body, trapped);
+  return trapped && checked.kind === "invalid" ? { kind: "spam" } : checked;
+}
 
+function check(body: InquiryInput, trapped: boolean): ValidationResult {
   const form: FormVariant = body.form === "ad" ? "ad" : "contact";
   const name = str(body.name);
   const email = str(body.email);
@@ -94,7 +105,7 @@ export function validateInquiry(body: InquiryInput): ValidationResult {
 
   return {
     kind: "ok",
-    inquiry: { form, name, email, phone, message, ackGiven, campaignid, adgroupid, submissionId },
+    inquiry: { form, name, email, phone, message, ackGiven, campaignid, adgroupid, submissionId, trapped },
   };
 }
 
@@ -115,9 +126,10 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
 
 export function buildEmail(q: CleanInquiry, ref: string): { subject: string; text: string } {
   const subject =
-    q.form === "ad"
+    (q.trapped ? "[Possible spam] " : "") +
+    (q.form === "ad"
       ? `New inquiry (Ad landing page) from ${oneLine(q.name)} · ref ${ref}`
-      : `New Contact Form Submission from ${oneLine(q.name)}`; // unchanged for /contact
+      : `New Contact Form Submission from ${oneLine(q.name)}`); // unchanged for /contact
 
   const lines = [
     `Name: ${q.name}`,
@@ -132,6 +144,9 @@ export function buildEmail(q: CleanInquiry, ref: string): { subject: string; tex
     sourceLine(q),
   ];
   if (q.form === "ad") lines.push(`Payment terms acknowledged: ${q.ackGiven ? "yes" : "no"}`);
+  if (q.trapped) {
+    lines.push("Spam check: a hidden field was filled. This may be a bot, or a real person whose browser autofilled it.");
+  }
   lines.push(`Inquiry ref: ${ref}`, `Submission id: ${q.submissionId || "none"}`);
 
   return { subject, text: lines.join("\n") };

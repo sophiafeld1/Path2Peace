@@ -12,9 +12,9 @@
 // Production values live in next.config.ts and apply only to Vercel production builds;
 // an environment variable set in Vercel or locally overrides them.
 //
-// While both are off, no consent panel, no footer link and no Google script is rendered.
-// Even when on, nothing loads from Google until the visitor opts in to that category
-// (see consent.ts), and each category is asked for separately.
+// While both are off, no Google script is rendered. When on, measurement runs by default,
+// except in consent-required or unknown regions and for a saved refusal (see consent.ts).
+// No privacy panel or footer link is shown while PRIVACY_PANEL below is false.
 //
 // NEXT_PUBLIC_* values are inlined at build time: changing them in Vercel needs a redeploy.
 
@@ -33,6 +33,12 @@ export const ADS_CONVERSION_ID = /^AW-\d{6,15}$/.test(RAW_ADS_ID) ? RAW_ADS_ID :
 export const ADS_CONVERSION_LABEL = /^[A-Za-z0-9_-]{4,64}$/.test(RAW_ADS_LABEL) ? RAW_ADS_LABEL : "";
 
 export const adsEnabled = ADS_SWITCH === "on" && ADS_CONVERSION_ID !== "" && ADS_CONVERSION_LABEL !== "";
+
+// The footer "Privacy choices" link and its panel. Off (practice decision, Damon, 2026-12-06):
+// no privacy or cookie dialog of any kind is shown for now. While off, a visitor has no on-site
+// way to change the defaults; a choice saved earlier in a browser is still honored, and
+// measurement still stays off by default in consent-required regions. Set to true to restore.
+export const PRIVACY_PANEL = false;
 
 // True if any measurement category is offered to visitors.
 export const measurementEnabled = analyticsEnabled || adsEnabled;

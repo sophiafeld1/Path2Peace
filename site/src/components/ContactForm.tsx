@@ -87,7 +87,7 @@ export default function ContactForm({ variant = "contact" }: { variant?: FormVar
           phone: formData.phone,
           message: formData.message,
           ...(isAd ? { ack: formData.ack } : {}),
-          website: honeypot,
+          confirm_blank: honeypot,
           campaignid: source.campaignid,
           adgroupid: source.adgroupid,
           submissionId: submissionId.current,
@@ -161,13 +161,14 @@ export default function ContactForm({ variant = "contact" }: { variant?: FormVar
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}
+      {/* Spam trap: hidden from people and screen readers; bots tend to fill it. The name and
+          label avoid words autofill maps to saved details (website, url, company, name...). */}
       <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor={id("website")}>Website</label>
+        <label htmlFor={id("confirm-blank")}>Leave this box empty</label>
         <input
           type="text"
-          id={id("website")}
-          name="website"
+          id={id("confirm-blank")}
+          name="confirm_blank"
           tabIndex={-1}
           autoComplete="off"
           value={honeypot}

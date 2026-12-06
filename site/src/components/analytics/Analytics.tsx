@@ -16,7 +16,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { adsEnabled, analyticsEnabled, measurementEnabled } from "@/lib/analytics/config";
+import { PRIVACY_PANEL, adsEnabled, analyticsEnabled, measurementEnabled } from "@/lib/analytics/config";
 import {
   type Category,
   type Choice,
@@ -134,7 +134,7 @@ function AnalyticsInner() {
     else setNotSaved(true);
   };
 
-  if (!measured || !consent || !panelOpen) return null;
+  if (!PRIVACY_PANEL || !measured || !consent || !panelOpen) return null;
 
   const allowed = (c: Category) => isAllowed(consent, c);
   const checked = (c: Category) => draft[c] ?? allowed(c);
@@ -226,7 +226,7 @@ function AnalyticsInner() {
 }
 
 export function PrivacyChoicesLink({ className }: { className?: string }) {
-  if (!measurementEnabled) return null;
+  if (!measurementEnabled || !PRIVACY_PANEL) return null;
   return (
     <button
       type="button"
