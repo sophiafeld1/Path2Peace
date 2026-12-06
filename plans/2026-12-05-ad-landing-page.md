@@ -216,7 +216,7 @@ conversions only after Phase 2 is switched on and verified.
 
 ## Progress log
 
-- 2026-12-06 00:4x: no automatic privacy popup; measurement on by default (Damon: "Run existing
+- 2026-12-06 00:39: no automatic privacy popup; measurement on by default (Damon: "Run existing
   tracking by default"), except EEA/UK/Switzerland/unknown country, where it stays off unless turned
   on (Vercel `x-vercel-ip-country` via the site's own `/api/region`). A saved refusal always wins
   and never lapses. If the browser blocks storage, the default still applies and a refusal holds
