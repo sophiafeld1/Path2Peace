@@ -216,13 +216,13 @@ conversions only after Phase 2 is switched on and verified.
 
 ## Progress log
 
-- 2026-12-05 23:2x: Phase 2 built on `feature/consent-ads-measurement` (committed, not pushed), under
+- 2026-12-05 23:15: Phase 2 built on `feature/consent-ads-measurement` (committed, not pushed), under
   the director's 22:51 measurement-scope approval. Two separate opt-ins (Site analytics / Ad
   measurement) with "Allow both / No thanks / Save my choices"; Ads only for visitors who arrived with
   gclid/gbraid/wbraid; standard conversion with no value/ids/user data; reserved patient/intake
   routes never measured; address bar scrubbed (values and fragment) before any Google tag loads.
   Switches off. Production vars and test evidence:
-  `~/projects/agent_comms/2026-12-05_*-website-consent-ads-measurement-ready.md`.
+  `~/projects/agent_comms/2026-12-05_231535-website-consent-ads-measurement-ready.md`.
 
 - 2026-12-05 18:45: **Phase 1 built** on `feature/reston-landing` (from `main` 503cfa7).
   - `/reston-therapy`: noindex, outside the nav and sitemap; fees box before the form; ad form variant
