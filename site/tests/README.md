@@ -11,7 +11,13 @@ It runs the unit tests (`npm run test:unit`, about 2 seconds), then the browser 
 
 First time on a computer: `npm install`, then `npx playwright install chromium`.
 
-## Nothing leaves this computer
+## What reaches the network
+
+- **Downloaded from Google:** the browser tests download Google's tag scripts
+  (`www.googletagmanager.com/gtag/js`), so the real tag code runs. Those are the only requests
+  that leave this computer.
+- **Never sent:** no email, no Analytics hit, no Ads ping and no conversion. Collection requests
+  and the contact form are intercepted, as below.
 
 - **Unit tests** (`tests/unit`, vitest): the contact route runs with Postmark replaced by a stub,
   so no email can be sent.
@@ -20,9 +26,9 @@ First time on a computer: `npm install`, then `npx playwright install chromium`.
     `.next` folder is left alone. It removes every `POSTMARK_*`, `CONTACT_RECIPIENT_EMAIL`,
     `VERCEL_ENV` and `NEXT_PUBLIC_*` variable from their environment first.
   - In the browser (`harness.mjs`), `/api/contact` is answered by the test itself.
-  - Requests to any host other than localhost are answered locally with an empty reply. The one
-    exception is Google tag script downloads. So no Analytics hit, Ads ping or conversion
-    reaches Google.
+  - Every other request to a host other than localhost is answered locally with an empty reply,
+    so no Analytics hit, Ads ping or conversion reaches Google. Tag-script downloads are the one
+    exception, as above.
   - The "on" build uses the synthetic TEST Analytics property `G-02HELN224E` and a placeholder
     Ads id `AW-000000000`, never the production ids.
 

@@ -2,8 +2,8 @@
 //   npm run test:browser      (or `npm test` for unit + browser)
 // Safe by construction: Postmark variables and VERCEL_ENV are removed from the build and server
 // environments, /api/contact is answered inside the browser, and every request to Google other
-// than tag-script downloads is answered locally (see harness.mjs). No email, hit or conversion
-// leaves this computer.
+// than tag-script downloads is answered locally (see harness.mjs). Google's tag scripts are
+// downloaded; no email, Analytics hit, Ads ping or conversion is sent.
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
