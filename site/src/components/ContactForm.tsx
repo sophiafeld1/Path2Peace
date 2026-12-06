@@ -46,9 +46,20 @@ export default function ContactForm({ variant = "contact" }: { variant?: FormVar
   // recognizable.
   const submissionId = useRef("");
 
+  // Set when the server accepts the inquiry; the measurement hook runs only after the thank-you
+  // message has replaced the form, so no typed values are on the page when a Google tag runs.
+  const leadPending = useRef(false);
+
   useEffect(() => {
     captureAdSource();
   }, []);
+
+  useEffect(() => {
+    if (status === "success" && leadPending.current) {
+      leadPending.current = false;
+      onInquiryAccepted(variant);
+    }
+  }, [status, variant]);
 
   // /contact keeps its original ids (name, email, ...); the ad form is prefixed.
   const id = (f: string) => (isAd ? `ad-${f}` : f);
@@ -86,7 +97,7 @@ export default function ContactForm({ variant = "contact" }: { variant?: FormVar
       if (res.ok) {
         if (data?.accepted === true && !leadCounted.current) {
           leadCounted.current = true;
-          onInquiryAccepted(variant);
+          leadPending.current = true; // sent by the effect below, once the form is gone
         }
         setStatus("success");
         setFormData(EMPTY);
