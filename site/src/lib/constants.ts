@@ -26,11 +26,11 @@ export const NAV_LINKS = [
     href: "/modalities",
     children: [
       { label: "Internal Family Systems (IFS)", href: "/modalities/internal-family-systems" },
+      { label: "Deep Brain Reorienting (DBR)", href: "/modalities/deep-brain-reorienting" },
       { label: "EMDR Therapy", href: "/modalities/emdr" },
       { label: "Ego State Therapy", href: "/modalities/ego-state-therapy" },
       { label: "AEDP", href: "/modalities/aedp" },
       { label: "Sensorimotor Psychotherapy", href: "/modalities/sensorimotor-psychotherapy" },
-      { label: "Deep Brain Reorienting (DBR)", href: "/modalities/deep-brain-reorienting" },
       { label: "Yoga and Meditation", href: "/modalities/yoga-and-meditation" },
     ],
   },

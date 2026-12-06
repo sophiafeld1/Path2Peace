@@ -52,6 +52,19 @@ export const modalities: Modality[] = [
     sectionsAsCards: true,
   },
   {
+    slug: "deep-brain-reorienting",
+    name: "Deep Brain Reorienting (DBR)",
+    shortName: "DBR",
+    pageTitle: "What is Deep Brain Reorienting (DBR)?",
+    description:
+      "An emerging trauma therapy that addresses the deeply rooted physical and emotional responses to traumatic or distressing experiences, including early attachment wounds.",
+    fullContent: [
+      "Deep Brain Reorienting is an emerging trauma therapy designed to address the deeply rooted physical and emotional responses associated with traumatic or distressing experiences, including early attachment wounds.",
+      "DBR focuses on the brain\u2019s earliest, instinctive responses to threat and emotional shock, which can occur before we are consciously aware of our feelings. By gently slowing down and attending to subtle physical sensations, clients are supported in processing these experiences at a pace that feels manageable.",
+      "DBR may be particularly helpful for individuals who continue to experience emotional triggers, persistent tension, or patterns of distress despite having an intellectual understanding of their experiences. The approach does not require clients to recount traumatic memories in detail.",
+    ],
+  },
+  {
     slug: "emdr",
     name: "EMDR Therapy (Eye Movement Desensitization and Reprocessing)",
     shortName: "EMDR",
@@ -112,19 +125,6 @@ export const modalities: Modality[] = [
       "Sometimes we can understand something intellectually and still feel our body react as if the danger or distress is happening now. You may notice tension, numbness, a sense of shutting down, feeling on edge, or other automatic reactions that are hard to change through insight alone.",
       "Sensorimotor Psychotherapy brings attention to these body-based responses with curiosity and compassion. By noticing sensations, movement, posture, and patterns in the nervous system, therapy can help you develop a greater sense of safety, choice, and connection in the present.",
       "This approach can be especially helpful for trauma, attachment wounds, anxiety, and experiences that leave you feeling disconnected from yourself or your body. It can also be integrated with other approaches, including EMDR, IFS, mindfulness, and traditional talk therapy.",
-    ],
-  },
-  {
-    slug: "deep-brain-reorienting",
-    name: "Deep Brain Reorienting (DBR)",
-    shortName: "DBR",
-    pageTitle: "What is Deep Brain Reorienting (DBR)?",
-    description:
-      "An emerging trauma therapy that addresses the deeply rooted physical and emotional responses to traumatic or distressing experiences.",
-    fullContent: [
-      "Deep Brain Reorienting is an emerging trauma therapy designed to address the deeply rooted physical and emotional responses associated with traumatic or distressing experiences, including early attachment wounds.",
-      "DBR focuses on the brain\u2019s earliest, instinctive responses to threat and emotional shock, which can occur before we are consciously aware of our feelings. By gently slowing down and attending to subtle physical sensations, clients are supported in processing these experiences at a pace that feels manageable.",
-      "DBR may be particularly helpful for individuals who continue to experience emotional triggers, persistent tension, or patterns of distress despite having an intellectual understanding of their experiences. The approach does not require clients to recount traumatic memories in detail.",
     ],
   },
   {

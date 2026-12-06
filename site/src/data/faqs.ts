@@ -7,7 +7,7 @@ export const faqs: FAQ[] = [
   {
     question: "What types of therapy do you offer?",
     answer:
-      "EMDR Therapy, IFS therapy, Person-Centered Therapy, Parts Work, Cognitive-Behavioral Therapy, Somatic Psychotherapy, Emotionally Focused Individual Therapy, DBT, and Holistic Therapy.",
+      "EMDR Therapy, IFS therapy, Deep Brain Reorienting (DBR), Person-Centered Therapy, Parts Work, Cognitive-Behavioral Therapy, Somatic Psychotherapy, Emotionally Focused Individual Therapy, DBT, and Holistic Therapy.",
   },
   {
     question: "Do you offer in-person or virtual sessions?",

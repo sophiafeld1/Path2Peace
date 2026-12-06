@@ -10,15 +10,12 @@ export const metadata: Metadata = {
 };
 
 const officePhotos = [
-  { src: "/images/office/office-01.jpeg", alt: "Office interior" },
-  { src: "/images/office/office-02.jpeg", alt: "Therapy room" },
-  { src: "/images/office/office-03.jpeg", alt: "Office space" },
-  { src: "/images/office/office-06.jpeg", alt: "Waiting area" },
-  { src: "/images/office/office-07.jpeg", alt: "Office view" },
-  { src: "/images/office/office-04.jpg", alt: "Office detail" },
-  { src: "/images/office/office-05.jpg", alt: "Office detail" },
-  { src: "/images/office/office-08.jpg", alt: "Building exterior" },
-  { src: "/images/office/office-09.jpg", alt: "Building view" },
+  { src: "/images/office/new-office-01.jpg", alt: "Walkway to the Path to Peace Psychotherapy entrance" },
+  { src: "/images/office/new-office-04.jpg", alt: "Seating area with a sofa, plants, and artwork" },
+  { src: "/images/office/new-office-02.jpg", alt: "Therapy room with a sofa, armchair, and soft lighting" },
+  { src: "/images/office/new-office-03.jpg", alt: "Therapy room with two armchairs and a desk" },
+  { src: "/images/office/new-office-05.jpg", alt: "Three chairs in the office waiting area" },
+  { src: "/images/office/new-office-06.jpg", alt: "Path to Peace Psychotherapy sign on the brick exterior" },
 ];
 
 export default function FeesAndPhotosPage() {

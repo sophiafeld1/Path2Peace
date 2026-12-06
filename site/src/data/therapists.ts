@@ -49,7 +49,7 @@ export const therapists: Therapist[] = [
     credentialsSection: {
       title: "Certification/Education/Licenses",
       paragraphs: [
-        "I completed my EMDR training over 25 years ago and hold a certification in EMDR Therapy. I also have extensive training and practice in Ego State Therapy, which focuses on healing young wounded emotional parts.",
+        "I completed my EMDR training over 25 years ago and hold a certification in EMDR Therapy. I also have extensive training and practice in Ego State Therapy, which focuses on healing young wounded emotional parts. I am receiving training in Deep Brain Reorienting (DBR).",
         "I earned a Masters degree in Clinical Social Work from Simmons College School of Social Work (now Simmons University).",
         "I am licensed to practice in Virginia, Maryland, and West Virginia (telehealth only). My professional affiliations are with National Association of Social Workers (NASW), EMDRIA (EMDR International Association), and Therapy First.",
       ],
@@ -89,6 +89,7 @@ export const therapists: Therapist[] = [
       "Internal Family Systems (IFS) training from IFS Institute",
       "EMDR Therapy & Parts Work for Complex Trauma certification",
       "Integrative Somatic Parts Work (Levels 1 & 2)",
+      "Receiving training in Deep Brain Reorienting (DBR)",
       "EMDR Basic Training",
       "Licensed in Virginia, Maryland, and DC",
     ],
