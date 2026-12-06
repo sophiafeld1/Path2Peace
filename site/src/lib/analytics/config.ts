@@ -9,6 +9,9 @@
 //   NEXT_PUBLIC_ADS_CONVERSION_ID=AW-XXXXXXXXX     (from the approved website conversion action)
 //   NEXT_PUBLIC_ADS_CONVERSION_LABEL=XXXXXXXXXXXX  (that action's label; never guessed)
 //
+// Production values live in next.config.ts and apply only to Vercel production builds;
+// an environment variable set in Vercel or locally overrides them.
+//
 // While both are off, no consent panel, no footer link and no Google script is rendered.
 // Even when on, nothing loads from Google until the visitor opts in to that category
 // (see consent.ts), and each category is asked for separately.
