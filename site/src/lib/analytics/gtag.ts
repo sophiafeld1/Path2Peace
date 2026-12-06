@@ -1,9 +1,10 @@
 // The one place the Google tag (gtag.js) is loaded and called, for both Google Analytics and
 // Google Ads conversion measurement.
 //
-// Basic consent mode with actual tag blocking: gtag.js is only loaded once the visitor has
-// opted in to at least one category, and each destination is configured only for a category
-// the visitor allowed. Before that (and after a refusal) no request goes to Google at all.
+// Basic consent mode with actual tag blocking: gtag.js is only loaded once at least one
+// category is allowed (by the visitor's choice, or by the regional default; see consent.ts),
+// and each destination is configured only for an allowed category. While nothing is allowed
+// (refusal, consent-required region, region not yet known) no request goes to Google at all.
 //
 // What is sent, and only this:
 //   Analytics: page_view (cleaned address, cleaned referrer, page title) and generate_lead
@@ -25,7 +26,7 @@ import {
   adsEnabled,
   analyticsEnabled,
 } from "./config";
-import { type Category, adsGranted, analyticsGranted } from "./consent";
+import { type Category, adsAllowed, analyticsAllowed } from "./consent";
 import { isMeasuredPath } from "./paths";
 import { cleanPageLocation, cleanReferrer, tidyAddressBar } from "./url";
 import { captureAdSource } from "../adSource";
@@ -45,11 +46,13 @@ const DEBUG = GA_DEBUG ? { debug_mode: true } : {};
 let loaded = false;
 let gaConfigured = false;
 let adsConfigured = false;
+// Categories stopped in place without a reload (only when a refusal couldn't be saved).
+const stoppedInPlace = new Set<Category>();
 let lastPath: string | null = null;
 let lastLocation = "";
 
-const wantAnalytics = () => analyticsEnabled && analyticsGranted();
-const wantAds = () => adsEnabled && adsGranted() && cameFromAdClick();
+const wantAnalytics = () => analyticsEnabled && analyticsAllowed();
+const wantAds = () => adsEnabled && adsAllowed() && cameFromAdClick();
 const onMeasuredPage = () => isMeasuredPath(window.location.pathname);
 
 // Ads measurement is set up only for a browser that came from an ad click: a Google Ads click
@@ -73,10 +76,13 @@ export function isGoogleTagLoaded(): boolean {
 
 // Which categories are live in this page right now (configured since the last page load).
 export function activeCategories(): Category[] {
-  return [...(gaConfigured ? ["analytics" as const] : []), ...(adsConfigured ? ["ads" as const] : [])];
+  return [
+    ...(gaConfigured && !stoppedInPlace.has("analytics") ? ["analytics" as const] : []),
+    ...(adsConfigured && !stoppedInPlace.has("ads") ? ["ads" as const] : []),
+  ];
 }
 
-// Call whenever the stored choices may have changed. Loads gtag.js on the first category the
+// Call whenever the stored choices or the default may have changed. Loads gtag.js on the first category the
 // visitor allows and configures each allowed destination once. Does nothing on unmeasured
 // routes. Withdrawal is handled separately (stopMeasurement + reload).
 export function applyConsent(): void {
@@ -105,9 +111,13 @@ export function applyConsent(): void {
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${ga ? GA_MEASUREMENT_ID : ADS_CONVERSION_ID}`;
     document.head.appendChild(script);
-  } else if ((ga && !gaConfigured) || (ads && !adsConfigured)) {
-    // A category was added after the tag loaded (e.g. "Ad measurement" turned on later).
+  } else if ((ga && (!gaConfigured || stoppedInPlace.has("analytics"))) || (ads && (!adsConfigured || stoppedInPlace.has("ads")))) {
+    // A category was turned on after the tag loaded, or turned back on after an in-place stop.
     window.gtag!("consent", "update", consentSignals(ga, ads));
+    if (ga && stoppedInPlace.delete("analytics") && GA_MEASUREMENT_ID) {
+      window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+    }
+    if (ads) stoppedInPlace.delete("ads");
   }
 
   if (ga && !gaConfigured) {
@@ -151,7 +161,7 @@ function consentSignals(ga: boolean, ads: boolean) {
 // client-side navigation. Repeated calls for the same path (React re-renders, Strict Mode
 // double effects) are ignored.
 export function trackPageView(pathname: string): void {
-  if (!gaConfigured || !window.gtag || !analyticsGranted() || !isMeasuredPath(pathname)) return;
+  if (!gaConfigured || !window.gtag || !analyticsAllowed() || !isMeasuredPath(pathname)) return;
   if (pathname === lastPath) return;
 
   const location = cleanPageLocation(window.location.href);
@@ -177,7 +187,7 @@ export function trackPageView(pathname: string): void {
 // the form has been replaced by the thank-you message.
 // Analytics: the form variant only. No form values, no value, no ids.
 export function trackLead(formVariant: "contact" | "ad"): void {
-  if (!gaConfigured || !window.gtag || !analyticsGranted() || !onMeasuredPage()) return;
+  if (!gaConfigured || !window.gtag || !analyticsAllowed() || !onMeasuredPage()) return;
   window.gtag("event", "generate_lead", {
     send_to: GA_MEASUREMENT_ID, // Analytics only, never the Ads tag
     form_variant: formVariant,
@@ -190,14 +200,17 @@ export function trackLead(formVariant: "contact" | "ad"): void {
 // Ads: the standard website conversion and nothing else. No value, transaction id, form
 // variant or user data. Google attributes it only if this browser came from an ad click.
 export function trackAdsConversion(): void {
-  if (!adsConfigured || !window.gtag || !adsGranted() || !onMeasuredPage()) return;
+  if (!adsConfigured || !window.gtag || !adsAllowed() || !onMeasuredPage()) return;
   window.gtag("event", "conversion", { send_to: `${ADS_CONVERSION_ID}/${ADS_CONVERSION_LABEL}` });
 }
 
 // Withdrawal of one or more categories: stop them and delete this site's cookies for them.
-// The caller then reloads the page so the already-downloaded script is gone; on reload only
-// the categories still allowed are set up again.
-export function stopMeasurement(categories: Category[]): void {
+// Normally the caller then reloads the page so the already-downloaded script is gone. If the
+// refusal couldn't be saved, a reload would lose it, so the caller passes inPlace: the tag
+// stays loaded but sends nothing more for these categories (GA's disable flag, consent
+// denied, and every track* function checks the current choice).
+export function stopMeasurement(categories: Category[], inPlace = false): void {
+  if (inPlace) for (const c of categories) stoppedInPlace.add(c);
   const update: Record<string, string> = {};
   if (categories.includes("analytics")) {
     if (GA_MEASUREMENT_ID) window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;

@@ -216,6 +216,17 @@ conversions only after Phase 2 is switched on and verified.
 
 ## Progress log
 
+- 2026-12-06 00:4x: no automatic privacy popup; measurement on by default (Damon: "Run existing
+  tracking by default"), except EEA/UK/Switzerland/unknown country, where it stays off unless turned
+  on (Vercel `x-vercel-ip-country` via the site's own `/api/region`). A saved refusal always wins
+  and never lapses. If the browser blocks storage, the default still applies and a refusal holds
+  only until the visitor reloads or leaves the site. Footer "Privacy choices" panel kept, minimal.
+  **Legal-review trigger, not a popup rule:** Virginia CDPA applicability (Va. Code § 59.1-576)
+  covers businesses controlling/processing personal data of 100,000+ Virginia consumers per calendar
+  year, or 25,000+ with over 50% of revenue from selling personal data, subject to exemptions.
+  The practice's applicability has not been established and nothing monitors it; a consent-limited
+  GA user count does not prove the threshold is unmet.
+
 - 2026-12-05 23:15: Phase 2 built on `feature/consent-ads-measurement` (committed, not pushed), under
   the director's 22:51 measurement-scope approval. Two separate opt-ins (Site analytics / Ad
   measurement) with "Allow both / No thanks / Save my choices"; Ads only for visitors who arrived with
