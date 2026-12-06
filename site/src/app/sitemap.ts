@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/modalities/yoga-and-meditation",
     "/fees-and-photos",
     "/faqs",
+    "/privacy",
     "/blog",
     "/mens-therapy-group",
     "/mens-therapy-group/tolerating-emotions-building-connections",
