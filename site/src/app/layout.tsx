@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   description:
     "A warm welcoming practice of trauma specialists offering treatment for kids, teens, adults, and families in Reston, Virginia. EMDR, IFS, and more.",
-  metadataBase: new URL("https://pathtopeacepsychotherapy.com"),
+  metadataBase: new URL("https://www.pathtopeacepsychotherapy.com"),
   openGraph: {
     type: "website",
     locale: "en_US",

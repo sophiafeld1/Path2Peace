@@ -32,9 +32,14 @@ export interface CleanInquiry {
   campaignid: string; // "" when missing or invalid
   adgroupid: string;
   submissionId: string; // "" when missing or invalid
-  // The hidden spam-trap field was filled. The inquiry is still emailed, marked as possible
-  // spam, because browser autofill can fill the field for a real person. Never counted.
+  // The hidden spam-trap field was filled with something other than the submitted name, email
+  // or phone. The inquiry is still emailed, marked as possible spam, but never counted.
   trapped: boolean;
+  // The hidden field repeated the submitted name, email or phone, which is what browser autofill
+  // was seen to do. Treated as an ordinary inquiry (emailed unflagged, counted). This is a
+  // compatibility rule, not evidence the sender is a person: a bot that repeats its own values
+  // there passes too.
+  trapAutofill: boolean;
 }
 
 export type ValidationResult =
@@ -51,14 +56,40 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 export function validateInquiry(body: InquiryInput): ValidationResult {
-  // Hidden field filled: a bot, or a real person's autofill. A complete inquiry is still
-  // emailed (flagged); an incomplete one gets a quiet, normal-looking reply and no email.
-  const trapped = str(body.confirm_blank) !== "" || str(body.website) !== "";
-  const checked = check(body, trapped);
-  return trapped && checked.kind === "invalid" ? { kind: "spam" } : checked;
+  // Hidden field filled (by a bot, or by a person's browser autofill; the server can't tell):
+  //  - incomplete inquiry: quiet, normal-looking reply and no email;
+  //  - value repeats the submitted name, email or phone: treated as autofill, counted normally;
+  //  - anything else: emailed, flagged "[Possible spam]", never counted.
+  const trapValue = str(body.confirm_blank) || str(body.website);
+  const checked = check(body);
+  if (!trapValue) return checked;
+  if (checked.kind !== "ok") return { kind: "spam" };
+  const autofill = repeatsOwnDetails(trapValue, checked.inquiry);
+  return { kind: "ok", inquiry: { ...checked.inquiry, trapped: !autofill, trapAutofill: autofill } };
 }
 
-function check(body: InquiryInput, trapped: boolean): ValidationResult {
+// Autofill fills the hidden field with the person's saved details (seen: their first name).
+// This rule accepts a hidden value that repeats what was submitted in the visible fields,
+// ignoring case and spacing: every word of it is a word of the name (2+ letters each); the
+// email or the part before "@"; or the phone number's digits (7 or more). Trade-off: a bot
+// that copies its own name/email/phone into the hidden field is counted too.
+const words = (s: string) => s.toLowerCase().split(/[\s,.'-]+/).filter(Boolean);
+const digits = (s: string) => s.replace(/\D/g, "");
+
+export function repeatsOwnDetails(value: string, q: Pick<CleanInquiry, "name" | "email" | "phone">): boolean {
+  const v = value.trim().toLowerCase();
+  if (!v) return false;
+  const email = q.email.toLowerCase();
+  if (v === email || v === email.split("@")[0]) return true;
+  const vd = digits(v);
+  const pd = digits(q.phone);
+  if (vd.length >= 7 && pd.length >= 7 && vd === pd.slice(-vd.length)) return true;
+  const nameWords = new Set(words(q.name));
+  const vw = words(v);
+  return vw.length > 0 && vw.every((w) => w.length >= 2 && nameWords.has(w));
+}
+
+function check(body: InquiryInput): ValidationResult {
   const form: FormVariant = body.form === "ad" ? "ad" : "contact";
   const name = str(body.name);
   const email = str(body.email);
@@ -105,7 +136,11 @@ function check(body: InquiryInput, trapped: boolean): ValidationResult {
 
   return {
     kind: "ok",
-    inquiry: { form, name, email, phone, message, ackGiven, campaignid, adgroupid, submissionId, trapped },
+    inquiry: {
+      form, name, email, phone, message, ackGiven, campaignid, adgroupid, submissionId,
+      trapped: false,
+      trapAutofill: false,
+    },
   };
 }
 
@@ -146,6 +181,8 @@ export function buildEmail(q: CleanInquiry, ref: string): { subject: string; tex
   if (q.form === "ad") lines.push(`Payment terms acknowledged: ${q.ackGiven ? "yes" : "no"}`);
   if (q.trapped) {
     lines.push("Spam check: a hidden field was filled. This may be a bot, or a real person whose browser autofilled it.");
+  } else if (q.trapAutofill) {
+    lines.push("Spam check: a hidden field repeated the sender's own details (likely browser autofill); treated as a normal inquiry.");
   }
   lines.push(`Inquiry ref: ${ref}`, `Submission id: ${q.submissionId || "none"}`);
 

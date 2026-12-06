@@ -30,6 +30,8 @@ function measurementEnv(): Record<string, string> {
 }
 
 const nextConfig: NextConfig = {
+  // The test runner (tests/browser/run.mjs) builds into its own folders so it never touches .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   env: measurementEnv(),
   async redirects() {
     return [

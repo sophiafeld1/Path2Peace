@@ -4,7 +4,7 @@ export const BUSINESS = {
   phone: "703-340-6920",
   phoneHref: "tel:+17033406920",
   email: "info@pathtopeacepsychotherapy.com",
-  url: "https://pathtopeacepsychotherapy.com",
+  url: "https://www.pathtopeacepsychotherapy.com",
   consultation: "Free 15-minute phone consultation",
 } as const;
 

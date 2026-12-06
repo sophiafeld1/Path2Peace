@@ -75,6 +75,7 @@ export async function POST(request: Request) {
       ref,
       form: inquiry.form,
       trapped: inquiry.trapped,
+      trapAutofill: inquiry.trapAutofill,
       fromAd: Boolean(inquiry.campaignid || inquiry.adgroupid),
       toDomain: domainOf(to),
       fromDomain: domainOf(from),

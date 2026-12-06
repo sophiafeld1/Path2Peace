@@ -161,21 +161,6 @@ export default function ContactForm({ variant = "contact" }: { variant?: FormVar
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Spam trap: hidden from people and screen readers; bots tend to fill it. The name and
-          label avoid words autofill maps to saved details (website, url, company, name...). */}
-      <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor={id("confirm-blank")}>Leave this box empty</label>
-        <input
-          type="text"
-          id={id("confirm-blank")}
-          name="confirm_blank"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
-
       <div>
         <label htmlFor={id("name")} className="block text-sm font-medium text-ink mb-2">
           Name *
@@ -284,6 +269,24 @@ export default function ContactForm({ variant = "contact" }: { variant?: FormVar
           {errorMessage}
         </p>
       )}
+
+      {/* Spam trap: hidden from people and screen readers; bots tend to fill it. The name and
+          label avoid words autofill maps to saved details (website, url, company, name...), and
+          it sits after the message rather than before Name, where autofill read it as a first-name
+          box. If it still ends up repeating the submitted name, email or phone, the server treats
+          the inquiry as ordinary (a compatibility rule; see lib/inquiry.ts). */}
+      <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor={id("confirm-blank")}>Leave this box empty</label>
+        <input
+          type="text"
+          id={id("confirm-blank")}
+          name="confirm_blank"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
 
       <Button type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : isAd ? "Send inquiry" : "Send Message"}
