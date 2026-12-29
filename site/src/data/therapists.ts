@@ -82,7 +82,7 @@ export const therapists: Therapist[] = [
     fullBio: [
       "Robert (Bobby) Alexander is a Licensed Social Worker based in Reston, Virginia, serving clients in-person and via telehealth in Maryland, DC, and Virginia.",
       "He serves adults 18+ and addresses anxiety, depression, trauma, substance use, relationship concerns, self-esteem, and career or life transitions. His practice includes supporting adults from a wide range of backgrounds, including gay, lesbian, bisexual and questioning. His prior work in digital advertising, marketing, and entrepreneurship informs his understanding of career pressures and life transitions.",
-      "His therapeutic approach is trauma-informed and supportive, integrating IFS, EMDR, somatic work, and Deep Brain Reorienting (DBR). He incorporates breathing exercises to develop self-regulation skills and body awareness.",
+      "His therapeutic approach is trauma-informed and supportive, integrating IFS, EMDR, and somatic work. He incorporates breathing exercises to develop self-regulation skills and body awareness.",
     ],
     credentials: [
       "MSW from Silberman School of Social Work, Hunter College, NYC",
@@ -97,7 +97,6 @@ export const therapists: Therapist[] = [
       "Internal Family Systems (IFS)",
       "EMDR Therapy",
       "Somatic work",
-      "Deep Brain Reorienting (DBR)",
       "Career & life transitions",
       "Substance use recovery",
     ],
