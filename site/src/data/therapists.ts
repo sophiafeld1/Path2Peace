@@ -89,7 +89,6 @@ export const therapists: Therapist[] = [
       "Internal Family Systems (IFS) training from IFS Institute",
       "EMDR Therapy & Parts Work for Complex Trauma certification",
       "Integrative Somatic Parts Work (Levels 1 & 2)",
-      "Receiving training in Deep Brain Reorienting (DBR)",
       "EMDR Basic Training",
       "Licensed in Virginia, Maryland, and DC",
     ],
